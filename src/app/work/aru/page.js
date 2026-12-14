@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import ProductLink from '@/components/ProductLink';
+import {PageIntro,Asset,Eyebrow,Closing} from '@/components/Sections';
+import {pageMetadata} from '@/lib/site';
+export const metadata=pageMetadata('ARu profile','Fashion discovery and social commerce, preparing for public launch.','/work/aru');
+export default function Aru(){return <><PageIntro label="OUR WORK / PRODUCT 01" title={<ProductLink>ARu.</ProductLink>}><p>Fashion discovery and social commerce.</p><p className="status"><span aria-hidden="true"/>Preparing for public launch</p><ProductLink className="button">Visit ARu <span aria-hidden="true">↗</span></ProductLink></PageIntro><section className="container product-feature"><Asset name="desktop-preview.webp" alt="ARu desktop application"/><Asset name="mobile-preview.webp" alt="ARu mobile application" kind="mobile"/></section><section className="container section split"><div><Eyebrow>THE IDEA</Eyebrow><h2>Where fashion discovery meets commerce.</h2></div><div><p className="lead"><ProductLink/> connects fashion discovery, designers and shoppers through a social-commerce experience.</p><p>Our first product is preparing for public launch. Discover what we are building through its current website.</p><Link href="/work" className="text-link">Back to our work →</Link></div></section><Closing/></>;}
