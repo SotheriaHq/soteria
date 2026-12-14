@@ -1,4 +1,4 @@
-# Netlify detects Next.js and provisions its runtime automatically.
+# Explicitly activate the approved Next.js runtime because automatic detection did not install it.
 # No static export: Next.js route handlers require a server runtime.
 [build]
   command = "npm run build"
@@ -8,3 +8,6 @@
   NODE_VERSION = "22"
   SITE_RELEASE = "preview"
 
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
