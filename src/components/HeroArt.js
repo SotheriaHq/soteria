@@ -21,6 +21,6 @@ export default function HeroArt(){
       <g fill="#E5D8B8"><circle cx="502" cy="123" r="3"/><circle cx="119" cy="502" r="3"/><circle cx="287" cy="59" r="2.2"/></g>
       <g stroke="#C2B79C" strokeOpacity=".65"><path d="M502 123H545M119 502H48M48 502V483"/><path d="M281 284H293M287 278V290"/></g>
     </svg>
-    <div className="sculpture-caption"><span>01 / GENESIS</span><span>THE ART OF BECOMING</span></div>
+    <div className="sculpture-watermark"><span>The art of</span><strong>becoming.</strong></div>
   </div>;
 }

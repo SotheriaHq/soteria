@@ -246,3 +246,41 @@ a:focus-visible,button:focus-visible{outline:3px solid #9a7c4c;outline-offset:4p
 }
 @media(max-width:360px){.brand{font-size:1rem}.menu-toggle{padding-inline:12px}.hero h1{font-size:2.75rem}.hero-sculpture{width:95%}}
 @media(prefers-reduced-motion:reduce){.desktop-nav a:hover .nav-label{transform:none}.hero-sculpture,.sculpture-orbits,.sculpture-filaments{animation:none!important}}
+
+/* V4: a quiet typographic signature and richer, deliberately compact content. */
+.sculpture-watermark{position:absolute;right:1%;bottom:12%;width:fit-content;max-width:66%;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;transform:rotate(-7deg);color:#e4d9bd;opacity:.68;text-align:right;line-height:1.05}
+.sculpture-watermark span{font-size:clamp(.78rem,1.4vw,1.2rem);font-weight:450;font-style:italic;letter-spacing:.02em;padding-right:.22em}
+.sculpture-watermark strong{font-size:clamp(2rem,4.25vw,4.5rem);font-weight:350;letter-spacing:-.075em}
+.sculpture-watermark::after{content:"";display:block;width:36%;height:1px;background:linear-gradient(90deg,transparent,currentColor);margin-top:12px}
+.supporting-copy{margin-top:20px;font-size:1rem;line-height:1.75}
+.approach-summary{margin-top:24px;max-width:35ch}
+.portfolio-note{display:grid;grid-template-columns:minmax(45px,1fr) minmax(0,3fr);gap:24px;align-items:start;margin:clamp(32px,5vw,60px) 0 0 auto;max-width:850px}
+.note-rule{height:1px;background:#7e8d7e;margin-top:18px}
+.portfolio-note h3{font-size:clamp(1.25rem,2.1vw,1.75rem);color:var(--forest-deep);margin-bottom:10px;letter-spacing:-.035em}
+.portfolio-note p{font-size:.98rem;line-height:1.7}
+.product-detail{font-size:.93rem;line-height:1.65}
+.horizon-focus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin-top:36px;gap:20px}
+.horizon-focus>div{padding-top:15px;border-top:1px solid #bcc9b480;display:grid;gap:7px}
+.horizon-focus span{font-size:.75rem;color:#e4e9dc}
+.horizon-focus strong{font-weight:650;font-size:1rem;color:#fff;line-height:1.4}
+.perspectives-lead{max-width:60ch;margin-top:24px;font-size:1.06rem}
+.editorial-themes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.editorial-themes span{font-size:.82rem;font-weight:650;color:var(--forest-deep);border:1px solid #b7c2b2;border-radius:30px;padding:8px 15px}
+.product-audiences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);padding-bottom:clamp(64px,9vw,120px)}
+.product-audiences>div{border-top:1px solid #aab6a7;padding-top:24px}
+.product-audiences h3{margin:0 0 12px;color:var(--forest-deep)}
+.contact-topics{margin-top:24px;display:grid;gap:0;max-width:430px}
+.contact-topics span{border-top:1px solid var(--line);padding:12px 0;font-size:.92rem;font-weight:600;color:var(--forest-deep)}
+.contact-topics span:last-child{border-bottom:1px solid var(--line)}
+.closing-inner>div:first-of-type p:not(.eyebrow){max-width:38ch}
+@media(max-width:767px){
+ .sculpture-watermark{right:0;bottom:10%;max-width:58%}
+ .sculpture-watermark strong{font-size:clamp(1.85rem,8vw,3.4rem)}
+ .sculpture-watermark span{font-size:.88rem}
+ .portfolio-note{grid-template-columns:28px minmax(0,1fr);gap:14px}
+ .horizon-focus{gap:16px;margin-top:28px}
+ .horizon-focus strong{font-size:.88rem}
+ .product-audiences{grid-template-columns:1fr;gap:26px}
+ .approach-summary{max-width:50ch}
+}
+@media(max-width:360px){.horizon-focus{grid-template-columns:1fr}.sculpture-watermark strong{font-size:1.8rem}}

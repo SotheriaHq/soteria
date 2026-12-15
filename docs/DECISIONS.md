@@ -19,3 +19,8 @@
 - Use a transparent, cropped, optimized derivative of the supplied Soteria logo; use a single-line wordmark and subtle hover scaling.
 - Correct the supplied interim contact email across the site and examples; migrate the known mistyped preview value if configured. No other contact details were provided.
 - Original SVG hero sculpture uses the logo's sweeping form and forest/taupe/ivory palette; no third-party assets or new dependencies. Decorative motion respects reduced-motion preferences.
+
+## V4 editorial refinement
+
+- Retain the existing hero sculpture; remove numbered hero labels and add a quiet typographic signature. Enrich the homepage, about, product profile, perspectives and contact copy without new marketing claims, fake metrics, or changing editorial/legal publication gates.
+- Replace the header brand's native internal anchor with Next Link to resolve the prior no-html-link-for-pages lint failure; homepage section destinations remain unchanged.

@@ -47,3 +47,5 @@ test('transparent logo loads and wordmark is a single line',async({page})=>{
   expect(await brand.locator('span').evaluate(el=>getComputedStyle(el).whiteSpace)).toBe('nowrap');
   await expect(page.locator('.hero-sculpture')).toBeVisible();
 });
+
+test('hero has a typographic signature without numbered artwork caption',async({page})=>{await page.goto('/');await expect(page.locator('.sculpture-watermark')).toHaveText(/The art of\s*becoming\./i);await expect(page.locator('.hero')).not.toContainText('01 / GENESIS');await expect(page.locator('.hero')).not.toContainText('01 / THE BEGINNING');await expect(page.locator('.portfolio-note')).toContainText('Independent products');await expect(page.locator('.horizon-focus')).toContainText('Future exploration');});
