@@ -11,7 +11,8 @@ const configuredEmail = process.env.CONTACT_TO_EMAIL;
 const email = !configuredEmail || configuredEmail === 'soterianenesis@gmail.com' ? 'soteriagenesis@gmail.com' : configuredEmail;
 if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) throw new Error('Invalid contact email');
 export const contactEmail = email;
-export const siteOrigin = process.env.SITE_URL ? httpsUrl(process.env.SITE_URL).origin : (process.env.VERCEL_URL ? httpsUrl('https://' + process.env.VERCEL_URL).origin : null);
+const configuredOrigin = process.env.SITE_URL || process.env.DEPLOY_PRIME_URL || process.env.URL;
+export const siteOrigin = configuredOrigin ? httpsUrl(configuredOrigin).origin : (process.env.VERCEL_URL ? httpsUrl('https://' + process.env.VERCEL_URL).origin : null);
 export const isPreview = process.env.SITE_RELEASE !== 'production';
 // Production is intentionally blocked until the release checklist is approved.
 if (!isPreview) throw new Error('Production release gate: legal, contact, canonical domain and editorial approval pending.');

@@ -24,3 +24,7 @@
 
 - Retain the existing hero sculpture; remove numbered hero labels and add a quiet typographic signature. Enrich the homepage, about, product profile, perspectives and contact copy without new marketing claims, fake metrics, or changing editorial/legal publication gates.
 - Replace the header brand's native internal anchor with Next Link to resolve the prior no-html-link-for-pages lint failure; homepage section destinations remain unchanged.
+
+## Main-branch brand metadata correction
+
+- Add multi-size favicon, PNG icon and Apple touch icon generated from the supplied transparent Soteria logo; share cards use the same brand mark with ivory and sage. Use the actual Netlify deployment origin for generated metadata when SITE_URL is not explicitly set. Keep preview indexing and legal gates in place.
