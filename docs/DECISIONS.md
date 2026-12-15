@@ -12,3 +12,10 @@
 - Retain the existing hero concept; improve type, navigation and shared UI compositions. Warm ivory and taupe lead into muted sage and forest green derived from the supplied logo. Color transitions are local, not applied to every surface.
 - Manrope variable, SIL Open Font License 1.1, retrieved from google/fonts ofl/manrope and self-hosted with Next's existing local font loader; license in fonts/OFL-Manrope.txt. Meta's Optimistic is inspiration only, not copied. No new package dependency or external font requests.
 - Use native CSS transitions and progressive scroll-linked reveal with reduced-motion overrides. Product placeholders remain truthful, and editorial/contact release holds are unchanged.
+
+## V3 review changes
+
+- Navbar links target homepage sections, retaining standalone detail routes via content and footer links. This fixes the reported inability to scroll back to the hero after choosing a navbar item. Brand links directly to the homepage hero.
+- Use a transparent, cropped, optimized derivative of the supplied Soteria logo; use a single-line wordmark and subtle hover scaling.
+- Correct the supplied interim contact email across the site and examples; migrate the known mistyped preview value if configured. No other contact details were provided.
+- Original SVG hero sculpture uses the logo's sweeping form and forest/taupe/ivory palette; no third-party assets or new dependencies. Decorative motion respects reduced-motion preferences.

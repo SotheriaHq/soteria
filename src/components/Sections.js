@@ -3,10 +3,11 @@ import Image from 'next/image';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 import ProductLink from './ProductLink.js';
+import {contactEmail} from '../lib/site.js';
 export function Eyebrow({children}){return <p className="eyebrow">{children}</p>;}
 export function FlowArt({className=""}){return <svg className={"flow-art "+className} viewBox="0 0 640 460" fill="none" aria-hidden="true" focusable="false">{Array.from({length:11},(_,i)=><path key={i} d={"M -80 "+(335+i*13)+" C "+(60+i*8)+" "+(20+i*5)+", "+(270+i*5)+" "+(20+i*17)+", "+(310+i*10)+" "+(215+i*4)+" S "+(510+i*9)+" "+(460-i*8)+", 735 "+(110+i*9)} stroke="currentColor" strokeWidth="1.15" opacity={.25+i*.045}/>)}</svg>;}
 export function PageIntro({label,title,children}){return <section className="page-intro"><div className="container intro-composition"><FlowArt/><Eyebrow>{label}</Eyebrow><h1>{title}</h1>{children&&<div className="lead">{children}</div>}</div></section>;}
-export function Closing(){return <section className="closing"><div className="container closing-inner"><FlowArt/><div><Eyebrow>WHAT COMES NEXT</Eyebrow><h2>The beginning<br/>is <em>now.</em></h2><p>Exist to Excel.</p></div><Link className="button button-light" href="/contact">Get in touch <span aria-hidden="true">↗</span></Link></div></section>;}
+export function Closing(){return <section className="closing" id="contact"><div className="container closing-inner"><FlowArt/><div><Eyebrow>WHAT COMES NEXT</Eyebrow><h2>The beginning<br/>is <em>now.</em></h2><p>Exist to Excel.</p></div><div className="closing-contact"><span className="contact-label">PARTNERSHIPS & GENERAL ENQUIRIES</span><a className="closing-email" href={"mailto:"+contactEmail}>{contactEmail}</a><Link className="button button-light" href="/contact">Contact us <span aria-hidden="true">↗</span></Link></div></div></section>;}
 export function Asset({name,alt,kind='desktop'}){
  const src='/images/aru/'+name;
  const present=existsSync(join(process.cwd(),'public','images','aru',name));

@@ -6,7 +6,9 @@ export function httpsUrl(value) {
 }
 export const company = Object.freeze({name:'Soteria Genesis',legal:'Soteria Genesis Limited',motto:'Exist to Excel',rc:'9931115',description:"An African technology company building products that expand opportunity and strengthen Africa's capacity to create and own technology."});
 export const aruUrl = httpsUrl(process.env.NEXT_PUBLIC_ARU_URL || 'https://weaz.me').href;
-const email = process.env.CONTACT_TO_EMAIL || 'soterianenesis@gmail.com';
+const configuredEmail = process.env.CONTACT_TO_EMAIL;
+// Migrate the known previous misspelling if it remains in preview-host configuration.
+const email = !configuredEmail || configuredEmail === 'soterianenesis@gmail.com' ? 'soteriagenesis@gmail.com' : configuredEmail;
 if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) throw new Error('Invalid contact email');
 export const contactEmail = email;
 export const siteOrigin = process.env.SITE_URL ? httpsUrl(process.env.SITE_URL).origin : (process.env.VERCEL_URL ? httpsUrl('https://' + process.env.VERCEL_URL).origin : null);
