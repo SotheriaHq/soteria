@@ -1,0 +1,51 @@
+import {test,expect} from '@playwright/test';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const routes=['/','/about','/work','/work/aru','/perspectives','/contact','/privacy','/terms','/accessibility'];
+for(const route of routes)test('renders '+route,async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));const r=await page.goto(route);expect(r.status()).toBe(200);await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('footer')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);expect(errors).toEqual([]);});
+test('all ARu actionable product links go to SIT',async({page})=>{for(const route of ['/','/work','/work/aru']){await page.goto(route);const links=page.getByRole('link',{name:/^(Visit )?ARu\.?/i});expect(await links.count()).toBeGreaterThan(0);for(const l of await links.all())await expect(l).toHaveAttribute('href','https://weaz.me/');}});
+test('mobile menu supports Escape and navigation',async({page,isMobile})=>{test.skip(!isMobile);await page.goto('/');const button=page.getByRole('button',{name:/menu/i});await button.click();await expect(page.getByRole('navigation',{name:'Mobile navigation'})).toBeVisible();await page.keyboard.press('Escape');await expect(button).toBeFocused();await button.click();await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'About'}).click();await expect(page).toHaveURL(/\/#about$/);await expect(page.getByRole('navigation',{name:'Mobile navigation'})).toBeHidden();});
+test('404 and contact fallback',async({page,request})=>{await page.goto('/not-a-page');await expect(page.getByRole('heading',{level:1})).toContainText('doesn’t exist');await page.goto('/contact');await expect(page.getByRole('link',{name:'Compose email'})).toHaveAttribute('href','mailto:soteriagenesis@gmail.com');expect((await request.post('/api/contact')).status()).toBe(503);});
+test('reduced motion and axe accessibility smoke check',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});for(const path of ['/','/contact','/work/aru']){await page.goto(path);await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});const result=await page.evaluate(async()=>await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));expect(result.violations.map(v=>({id:v.id,description:v.description,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);}await page.goto('/');expect(await page.locator('.orbit-one').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');});
+
+test('navigation reflects current route and local type loads',async({page,isMobile})=>{await page.goto('/about');if(isMobile)await page.getByRole('button',{name:/menu/i}).click();const nav=page.getByRole('navigation',{name:isMobile?'Mobile navigation':'Main navigation'});await expect(nav.getByRole('link',{name:'About'})).toHaveAttribute('aria-current','page');await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>getComputedStyle(document.body).fontFamily.toLowerCase().includes('manrope'))).toBeTruthy();});
+
+test('homepage section navigation retains hero and scrolls back',async({page,isMobile})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  for(const [label,id] of [['About','about'],['Our Work','work'],['Perspectives','perspectives'],['Contact','contact']]){
+    if(isMobile)await page.getByRole('button',{name:/menu/i}).click();
+    const nav=page.getByRole('navigation',{name:isMobile?'Mobile navigation':'Main navigation'});
+    await nav.getByRole('link',{name:label,exact:true}).click();
+    await expect(page).toHaveURL(new RegExp('/#'+id+'$'));
+    await expect(page.locator('#'+id)).toBeInViewport();
+    await expect(page.locator('#hero')).toHaveCount(1);
+  }
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await expect(page.locator('#hero h1')).toBeInViewport();
+  await page.goto('/about');
+  await page.getByRole('link',{name:'Soteria Genesis home'}).click();
+  await expect(page).toHaveURL(/\/#hero$/);
+  await expect(page.locator('#hero h1')).toBeInViewport();
+});
+test('correct contact email is available throughout the site',async({page})=>{
+  for(const path of ['/','/contact','/privacy','/accessibility']){
+    await page.goto(path);
+    const emails=page.locator('a[href^="mailto:"]');
+    expect(await emails.count()).toBeGreaterThan(0);
+    for(const email of await emails.all())await expect(email).toHaveAttribute('href','mailto:soteriagenesis@gmail.com');
+    await expect(page.getByText('soterianenesis@gmail.com',{exact:false})).toHaveCount(0);
+  }
+});
+test('transparent logo loads and wordmark is a single line',async({page})=>{
+  await page.goto('/');
+  const brand=page.getByRole('link',{name:'Soteria Genesis home'});
+  const logo=brand.locator('img');
+  await expect(logo).toHaveAttribute('src','/images/soteria-logo-transparent.webp');
+  expect(await logo.evaluate(img=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+  await expect(brand.locator('span')).toHaveText('Soteria Genesis');
+  expect(await brand.locator('span').evaluate(el=>getComputedStyle(el).whiteSpace)).toBe('nowrap');
+  await expect(page.locator('.hero-sculpture')).toBeVisible();
+});
+
+test('hero has a typographic signature without numbered artwork caption',async({page})=>{await page.goto('/');await expect(page.locator('.sculpture-watermark')).toHaveText(/The art of\s*becoming\./i);await expect(page.locator('.hero')).not.toContainText('01 / GENESIS');await expect(page.locator('.hero')).not.toContainText('01 / THE BEGINNING');await expect(page.locator('.portfolio-note')).toContainText('Independent products');await expect(page.locator('.horizon-focus')).toContainText('Future exploration');});

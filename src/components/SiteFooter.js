@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import {company,contactEmail} from '../lib/site.js';
+import {links} from './SiteHeader.js';
+export default function SiteFooter(){return <footer className="site-footer"><div className="container"><div className="footer-grid"><div><Link href="/" className="footer-brand">Soteria Genesis<span>.</span></Link><p>{company.motto}</p></div><nav aria-label="Footer navigation">{links.map(([href,label])=><Link key={href} href={href}>{label}</Link>)}</nav><div className="footer-contact"><p>Get in touch</p><a href={'mailto:'+contactEmail}>{contactEmail}</a></div></div><div className="footer-bottom"><p>{company.legal} · RC {company.rc}</p><nav aria-label="Legal navigation"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/accessibility">Accessibility</Link></nav></div></div></footer>;}

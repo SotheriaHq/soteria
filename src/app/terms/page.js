@@ -1,0 +1,4 @@
+import {PageIntro} from '@/components/Sections';
+import {pageMetadata} from '@/lib/site';
+export const metadata=pageMetadata('Terms','Draft website terms for Soteria Genesis.','/terms');
+export default function Terms(){return <><PageIntro label="LEGAL / DRAFT FOR REVIEW" title="Website terms."/><div className="container prose"><p>This preview of the Soteria Genesis Limited website is for review. Final website terms are subject to legal approval.</p><h2>Information on this site</h2><p>The site describes the company’s mission, current product development and future ambitions. Future ambitions are not representations of current services or commitments to launch.</p><h2>Product links</h2><p>External products may have their own terms and privacy information. ARu currently links to a temporary testing destination.</p></div></>;}
