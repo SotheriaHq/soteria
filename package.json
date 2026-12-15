@@ -28,7 +28,6 @@
     "eslint": "9.39.1",
     "eslint-config-next": "16.5.1",
     "@playwright/test": "1.66.0",
-    "axe-core": "4.11.1",
-    "@netlify/plugin-nextjs": "5.16.10"
+    "axe-core": "4.11.1"
   }
 }
