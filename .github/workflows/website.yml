@@ -15,7 +15,7 @@ jobs:
     env:
       SITE_RELEASE: preview
       NEXT_PUBLIC_ARU_URL: https://weaz.me
-      SITE_URL: https://preview.example.invalid
+      SITE_URL: https://soteria-three.vercel.app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

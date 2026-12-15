@@ -27,4 +27,9 @@
 
 ## Main-branch brand metadata correction
 
-- Add multi-size favicon, PNG icon and Apple touch icon generated from the supplied transparent Soteria logo; share cards use the same brand mark with ivory and sage. Use the actual Netlify deployment origin for generated metadata when SITE_URL is not explicitly set. Keep preview indexing and legal gates in place.
+- Add multi-size favicon, PNG icon and Apple touch icon generated from the supplied transparent Soteria logo; share cards use the same brand mark with ivory and sage. Use the stable Vercel corporate origin for main metadata, and the generated Vercel URL for previews when SITE_URL is not explicitly set. Keep preview indexing and legal gates in place.
+
+## Vercel hosting migration
+
+- Owner selected Vercel and confirmed the project domain https://soteria-three.vercel.app. Remove the previous host configuration and adapter; no new dependencies. Preserve Next.js server routes, favicon/share assets, contact address, ARu SIT URL and visual identity.
+- Maintain the no-index release gate until business launch approvals. Confirm the hosting plan permits commercial use. Disconnect any former hosting integration through its dashboard if it remains connected; repository changes do not revoke external integrations.

@@ -11,8 +11,15 @@ const configuredEmail = process.env.CONTACT_TO_EMAIL;
 const email = !configuredEmail || configuredEmail === 'soterianenesis@gmail.com' ? 'soteriagenesis@gmail.com' : configuredEmail;
 if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) throw new Error('Invalid contact email');
 export const contactEmail = email;
-const configuredOrigin = process.env.SITE_URL || process.env.DEPLOY_PRIME_URL || process.env.URL;
-export const siteOrigin = configuredOrigin ? httpsUrl(configuredOrigin).origin : (process.env.VERCEL_URL ? httpsUrl('https://' + process.env.VERCEL_URL).origin : null);
+export const corporateOrigin = 'https://soteria-three.vercel.app';
+// Use the stable public domain for main, not the generated deployment URL.
+// Preview builds may use their own URL; explicit verified overrides remain supported.
+export function resolveSiteOrigin(env = process.env) {
+  if (env.SITE_URL) return httpsUrl(env.SITE_URL).origin;
+  if (env.VERCEL_ENV === 'preview' && env.VERCEL_URL) return httpsUrl('https://' + env.VERCEL_URL).origin;
+  return corporateOrigin;
+}
+export const siteOrigin = resolveSiteOrigin();
 export const isPreview = process.env.SITE_RELEASE !== 'production';
 // Production is intentionally blocked until the release checklist is approved.
 if (!isPreview) throw new Error('Production release gate: legal, contact, canonical domain and editorial approval pending.');
