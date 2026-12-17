@@ -53,3 +53,23 @@ test('hero has a typographic signature without numbered artwork caption',async({
 test('Soteria branding is available for browsers and social sharing',async({page,request})=>{await page.goto('/');for(const selector of ['link[rel="icon"]','link[rel="apple-touch-icon"]']){const link=page.locator(selector).first();await expect(link).toHaveAttribute('href',/.+/);const href=await link.getAttribute('href');const r=await request.get(new URL(href,page.url()).href);expect(r.ok()).toBeTruthy();expect((await r.body()).length).toBeGreaterThan(100);}const favicon=await request.get('/favicon.ico');expect(favicon.ok()).toBeTruthy();const share=await request.get('/opengraph-image');expect(share.ok()).toBeTruthy();expect(share.headers()['content-type']).toContain('image/png');});
 
 test('hosting migration preserves corporate metadata and no-index release gate',async({page,request})=>{await page.goto('/about');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://soteria-three.vercel.app/about');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);const robots=await request.get('/robots.txt');expect(robots.ok()).toBeTruthy();expect(await robots.text()).toContain('Disallow: /');});
+
+test('approved ARu images load from home through the product overview', async ({page}) => {
+  await page.goto('/');
+  const runway = page.getByRole('img', {name: /Filani design on a runway/});
+  const catalog = page.getByRole('img', {name: /public catalog on the ARu website/});
+  const expectLoaded = async (locator, width) => {
+    await locator.scrollIntoViewIfNeeded();
+    await expect(locator).toBeVisible();
+    await expect.poll(() => locator.evaluate(image => image.complete && image.naturalWidth)).toBe(width);
+  };
+  await expectLoaded(runway, 407);
+  await expect(catalog).toHaveCount(0);
+  await page.getByRole('link', {name: /Product overview/}).click();
+  await expect(page).toHaveURL(/\/work\/aru$/);
+  await expectLoaded(runway, 407);
+  await expectLoaded(catalog, 596);
+  await expect(page.getByText('Ebi’s Line · Public catalog on ARu', {exact: true})).toBeVisible();
+  await expect(page.getByText('Preparing for public launch', {exact: true})).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
