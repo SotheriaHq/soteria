@@ -284,3 +284,23 @@ a:focus-visible,button:focus-visible{outline:3px solid #9a7c4c;outline-offset:4p
  .approach-summary{max-width:50ch}
 }
 @media(max-width:360px){.horizon-focus{grid-template-columns:1fr}.sculpture-watermark strong{font-size:1.8rem}}
+
+/* ARu showcase: the fashion image leads; supporting views explain the product. */
+.aru-figure{min-width:0;width:100%;margin:0}
+.aru-figure-media{overflow:hidden;border-radius:16px}
+.aru-figure img{display:block;width:100%;height:auto}
+.aru-figure figcaption{margin-top:10px;color:var(--muted);font-size:.82rem;line-height:1.45}
+.aru-visual-grid,.product-feature.aru-showcase{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(14px,3vw,38px);align-items:start}
+.aru-visual-support{display:grid;min-width:0;gap:clamp(16px,2.7vw,34px);justify-items:start}
+.product-visual .aru-figure figcaption{color:#e6e4d9}
+.product-feature.aru-showcase{max-width:1080px}
+.aru-figure-catalog .aru-figure-media,.aru-figure-listing .aru-figure-media{background:#fff}
+.aru-showcase .aru-visual-support{border:1px solid var(--line);border-radius:23px;background:#fff;padding:clamp(14px,2vw,24px)}
+.aru-figure-listing{max-width:16rem}
+.aru-figure-listing .aru-figure-media{position:relative;aspect-ratio:306/573}
+.aru-figure-listing img{position:absolute;max-width:none;width:calc(100% * 349 / 306);left:calc(100% * -22 / 306);top:calc(100% * -10 / 573)}
+@media(max-width:767px){
+  .aru-visual-grid,.product-feature.aru-showcase{grid-template-columns:minmax(0,1fr);gap:24px;justify-items:center}
+  .aru-visual-grid>.aru-figure,.aru-showcase>.aru-figure,.aru-visual-support{width:100%;max-width:30rem}
+  .aru-visual-support{justify-items:center}
+}
