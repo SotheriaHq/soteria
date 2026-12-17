@@ -58,17 +58,28 @@ test('approved ARu images load from home through the product overview', async ({
   await page.goto('/');
   const runway = page.getByRole('img', {name: /Filani design on a runway/});
   const catalog = page.getByRole('img', {name: /public catalog on the ARu website/});
+  const listing = page.getByRole('img', {name: /seller listing card for floral/});
   const expectLoaded = async (locator, width) => {
     await locator.scrollIntoViewIfNeeded();
     await expect(locator).toBeVisible();
     await expect.poll(() => locator.evaluate(image => image.complete && image.naturalWidth)).toBe(width);
   };
   await expectLoaded(runway, 407);
-  await expect(catalog).toHaveCount(0);
+  await expectLoaded(catalog, 596);
+  await expectLoaded(listing, 349);
+  const crop = await listing.evaluate(img => {
+    const image = img.getBoundingClientRect();
+    const frame = img.parentElement.getBoundingClientRect();
+    return {width: frame.width / image.width, height: frame.height / image.height};
+  });
+  expect(crop.width).toBeCloseTo(306 / 349, 2);
+  expect(crop.height).toBeCloseTo(573 / 597, 2);
   await page.getByRole('link', {name: /Product overview/}).click();
   await expect(page).toHaveURL(/\/work\/aru$/);
   await expectLoaded(runway, 407);
   await expectLoaded(catalog, 596);
+  await expectLoaded(listing, 349);
+  await expect(page.getByText('Floral · Seller listing on ARu', {exact: true})).toBeVisible();
   await expect(page.getByText('Ebi’s Line · Public catalog on ARu', {exact: true})).toBeVisible();
   await expect(page.getByText('Preparing for public launch', {exact: true})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
