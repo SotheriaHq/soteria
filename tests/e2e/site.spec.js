@@ -109,26 +109,35 @@ test('human-centered story leads from home sections to the correct detailed page
   await expect(page).toHaveURL(/\/#approach$/);
   await expect(page.locator('#approach li')).toHaveCount(4);
 });
-test('editorial drafts remain unavailable on the public build',async({page,request})=>{
-  test.skip(process.env.EDITORIAL_PREVIEW==='1');
-  await page.goto('/perspectives');
-  await expect(page.locator('.editorial-empty')).toBeVisible();
-  expect((await request.get('/perspectives/why-we-are-building-aru')).status()).toBe(404);
-  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('why-we-are-building-aru');
-});
-test('editorial review contains three substantive clickable draft articles only in preview',async({page,request})=>{
-  test.skip(process.env.EDITORIAL_PREVIEW!=='1');
-  await page.goto('/perspectives');
-  await expect(page.getByText(/awaiting approval and are not published articles/)).toBeVisible();
-  const titles=['The Craft of Building Useful Products','Rooted in Africa, Open to the World','Why We Are Building ARu'];
-  for(const title of titles){
+test('approved perspectives appear on home, index, article routes and sitemap in both build modes',async({page,request})=>{
+  const articles=[
+    ['The Craft of Building Useful Products','creating-more-than-we-consume'],
+    ['Rooted in Africa, Open to the World','the-africa-we-believe-in'],
+    ['Why We Are Building ARu','why-we-are-building-aru'],
+  ];
+  await page.goto('/');
+  const home=page.locator('#perspectives');
+  await expect(home.locator('.article-card')).toHaveCount(3);
+  for(const [title] of articles)await expect(home.getByRole('link',{name:new RegExp(title)})).toBeVisible();
+  await home.getByRole('link',{name:'Explore perspectives'}).click();
+  await expect(page).toHaveURL(/\/perspectives$/);
+  await expect(page.locator('.article-card')).toHaveCount(3);
+  await expect(page.locator('.editorial-review')).toHaveCount(0);
+  for(const [title,slug] of articles){
     await page.getByRole('link',{name:new RegExp(title)}).click();
+    await expect(page).toHaveURL(new RegExp('/perspectives/'+slug+'$'));
     await expect(page.getByRole('heading',{name:title,level:1})).toBeVisible();
-    await expect(page.getByText('Draft for editorial approval — not yet published.')).toBeVisible();
+    await expect(page.getByText('Draft for editorial approval — not yet published.')).toHaveCount(0);
+    await expect(page.getByText(/By Soteria Genesis/)).toBeVisible();
     expect(await page.locator('article.prose h2').count()).toBeGreaterThanOrEqual(3);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);
+    if(slug==='why-we-are-building-aru'){
+      for(const link of await page.locator('article.prose').getByRole('link',{name:'ARu'}).all())await expect(link).toHaveAttribute('href','https://weaz.me/');
+    }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
     await page.getByRole('link',{name:'All perspectives'}).click();
   }
-  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('why-we-are-building-aru');
+  const sitemap=await (await request.get('/sitemap.xml')).text();
+  for(const [,slug] of articles)expect(sitemap).toContain('/perspectives/'+slug);
+  expect((await request.get('/perspectives/not-an-article')).status()).toBe(404);
 });
