@@ -84,3 +84,51 @@ test('approved ARu images load from home through the product overview', async ({
   await expect(page.getByText('Preparing for public launch', {exact: true})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('human-centered story leads from home sections to the correct detailed page',async({page,isMobile})=>{
+  await page.goto('/');
+  await expect(page.getByRole('heading',{level:1})).toContainText('The future is');
+  await expect(page.locator('.hero-content')).toContainText('Nigerian technology company');
+  await page.getByRole('link',{name:'Explore our work',exact:false}).click();
+  await expect(page).toHaveURL(/\/#work$/);
+  await expect(page.locator('#work')).toBeInViewport();
+  await page.getByRole('link',{name:'Explore our portfolio'}).click();
+  await expect(page).toHaveURL(/\/work$/);
+  await page.getByRole('link',{name:'Product overview'}).click();
+  await expect(page).toHaveURL(/\/work\/aru$/);
+  await expect(page.getByRole('heading',{name:'A great design deserves to be found.'})).toBeVisible();
+  await expect(page.getByText('Preparing for public launch',{exact:true}).first()).toBeVisible();
+  await page.getByRole('link',{name:'Back to our portfolio'}).click();
+  await expect(page).toHaveURL(/\/work$/);
+  if(isMobile)await page.getByRole('button',{name:/menu/i}).click();
+  const nav=page.getByRole('navigation',{name:isMobile?'Mobile navigation':'Main navigation'});
+  await expect(nav.getByRole('link',{name:'Our Work'})).toHaveAttribute('aria-current','page');
+  await nav.getByRole('link',{name:'About'}).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await page.getByRole('link',{name:/See how we approach/}).click();
+  await expect(page).toHaveURL(/\/#approach$/);
+  await expect(page.locator('#approach li')).toHaveCount(4);
+});
+test('editorial drafts remain unavailable on the public build',async({page,request})=>{
+  test.skip(process.env.EDITORIAL_PREVIEW==='1');
+  await page.goto('/perspectives');
+  await expect(page.locator('.editorial-empty')).toBeVisible();
+  expect((await request.get('/perspectives/why-we-are-building-aru')).status()).toBe(404);
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('why-we-are-building-aru');
+});
+test('editorial review contains three substantive clickable draft articles only in preview',async({page,request})=>{
+  test.skip(process.env.EDITORIAL_PREVIEW!=='1');
+  await page.goto('/perspectives');
+  await expect(page.getByText(/awaiting approval and are not published articles/)).toBeVisible();
+  const titles=['Creating More Than We Consume','The Africa We Believe In','Why We Are Building ARu'];
+  for(const title of titles){
+    await page.getByRole('link',{name:new RegExp(title)}).click();
+    await expect(page.getByRole('heading',{name:title,level:1})).toBeVisible();
+    await expect(page.getByText('Draft for editorial approval — not yet published.')).toBeVisible();
+    expect(await page.locator('article.prose h2').count()).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    await page.getByRole('link',{name:'All perspectives'}).click();
+  }
+  expect(await (await request.get('/sitemap.xml')).text()).not.toContain('why-we-are-building-aru');
+});

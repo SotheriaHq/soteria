@@ -28,3 +28,7 @@ Next/React/React DOM are core. MDX loader/react/Next adapter implement the appro
 Vercel is the selected host. Project: https://vercel.com/soteria-genesis/soteria. Current corporate review URL: https://soteria-three.vercel.app. Connect the existing GitHub repository with production branch main, framework Next.js, and the Node.js 22 runtime. Vercel handles server routes natively. Branch pushes and merges trigger deployments when Git integration is active. No Netlify-specific adapter is required.
 
 Keep SITE_RELEASE=preview (or unset) until the legal, editorial, contact and product URL release gates are approved. Vercel's Production environment is a deployment target, not approval to index or publicly launch the business website. The Hobby plan is for personal/non-commercial use; confirm a suitable business hosting plan before commercial launch. Rollback and deployment controls are in the Vercel dashboard.
+
+## Editorial review previews
+
+Articles with `draft: true` remain excluded from the public registry and sitemap. Vercel PR preview builds and Netlify deploy-preview builds show them with explicit editorial-review labels and no-index metadata. For local review, run `EDITORIAL_PREVIEW=1 npm run build` and then `npm run start`. The canonical host build excludes drafts, even if the local review flag is accidentally set; approving publication still requires a deliberate change to the article's draft flag and publication date. Never treat a preview as editorial approval.
