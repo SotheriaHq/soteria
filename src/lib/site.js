@@ -4,7 +4,7 @@ export function httpsUrl(value) {
   if (url.protocol !== 'https:' || url.username || url.password || url.hash || url.hostname === 'localhost' || url.hostname === '127.0.0.1') throw new Error('Invalid HTTPS URL');
   return url;
 }
-export const company = Object.freeze({name:'Soteria Genesis',legal:'Soteria Genesis Limited',motto:'Exist to Excel',rc:'9931115',description:"An African technology company building products that expand opportunity and strengthen Africa's capacity to create and own technology."});
+export const company = Object.freeze({name:'Soteria Genesis',legal:'Soteria Genesis Limited',motto:'Exist to Excel',rc:'9931115',description:"A technology-led company rooted in Nigeria, developing useful products that solve meaningful problems and expand opportunity through learning, collaboration and thoughtful innovation."});
 export const aruUrl = httpsUrl(process.env.NEXT_PUBLIC_ARU_URL || 'https://weaz.me').href;
 const configuredEmail = process.env.CONTACT_TO_EMAIL;
 // Migrate the known previous misspelling if it remains in preview-host configuration.

@@ -34,6 +34,12 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Verify editorial review separately from public build
+        env:
+          EDITORIAL_PREVIEW: "1"
+        run: |
+          npm run build
+          npm run test:e2e -- --grep "editorial review contains"
       - name: Dependency audit
         if: always()
         run: npm audit --audit-level=critical

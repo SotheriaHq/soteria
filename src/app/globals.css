@@ -304,3 +304,24 @@ a:focus-visible,button:focus-visible{outline:3px solid #9a7c4c;outline-offset:4p
   .aru-visual-grid>.aru-figure,.aru-showcase>.aru-figure,.aru-visual-support{width:100%;max-width:30rem}
   .aru-visual-support{justify-items:center}
 }
+
+/* Keep the approved corporate visual language; give its story a clear reading rhythm. */
+.approach-list{list-style:none;padding:0}
+.approach-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:15px;align-items:start;border-top:1px solid #b8bdb0;padding:24px 0}
+.approach-list li:last-child{border-bottom:1px solid #b8bdb0}
+.approach-list li p{max-width:58ch}
+.standalone-link{margin-top:30px}
+.product-story{align-items:start}
+.product-next{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding-block:clamp(36px,5vw,64px)}
+.product-next h2{font-size:clamp(1.65rem,3vw,2.8rem);max-width:23ch;margin-bottom:14px}
+.product-next .button{flex:none}
+.contact-topics{list-style:none;padding:0}
+.contact-topics li{border-top:1px solid var(--line);padding:12px 0;font-size:.92rem;font-weight:600;color:var(--forest-deep)}
+.contact-topics li:last-child{border-bottom:1px solid var(--line)}
+.editorial-review{font-size:.9rem;padding:14px 18px;border:1px solid #aab6a7;border-radius:12px;margin-block:0 28px;color:var(--forest-deep);background:#e5e9de}
+.article-card:focus-visible{outline-offset:5px}
+#approach{scroll-margin-top:10px}
+@media(max-width:767px){
+ .approach-list li{grid-template-columns:26px minmax(0,1fr);gap:12px}
+ .product-next{align-items:flex-start;flex-direction:column}
+}
