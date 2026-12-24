@@ -48,7 +48,7 @@ test('transparent logo loads and wordmark is a single line',async({page})=>{
   await expect(page.locator('.hero-sculpture')).toBeVisible();
 });
 
-test('hero has a typographic signature without numbered artwork caption',async({page})=>{await page.goto('/');await expect(page.locator('.sculpture-watermark')).toHaveText(/The art of\s*becoming\./i);await expect(page.locator('.hero')).not.toContainText('01 / GENESIS');await expect(page.locator('.hero')).not.toContainText('01 / THE BEGINNING');await expect(page.locator('.portfolio-note')).toContainText('Independent products');await expect(page.locator('.horizon-focus')).toContainText('Future exploration');});
+test('hero has a typographic signature without numbered artwork caption',async({page})=>{await page.goto('/');await expect(page.locator('.sculpture-watermark')).toHaveText(/The art of\s*becoming\./i);await expect(page.locator('.hero')).not.toContainText('01 / GENESIS');await expect(page.locator('.hero')).not.toContainText('01 / THE BEGINNING');await expect(page.locator('.portfolio-note')).toContainText('Distinct products');await expect(page.locator('.horizon-focus')).toContainText('Future exploration');});
 
 test('Soteria branding is available for browsers and social sharing',async({page,request})=>{await page.goto('/');for(const selector of ['link[rel="icon"]','link[rel="apple-touch-icon"]']){const link=page.locator(selector).first();await expect(link).toHaveAttribute('href',/.+/);const href=await link.getAttribute('href');const r=await request.get(new URL(href,page.url()).href);expect(r.ok()).toBeTruthy();expect((await r.body()).length).toBeGreaterThan(100);}const favicon=await request.get('/favicon.ico');expect(favicon.ok()).toBeTruthy();const share=await request.get('/opengraph-image');expect(share.ok()).toBeTruthy();expect(share.headers()['content-type']).toContain('image/png');});
 
@@ -88,7 +88,7 @@ test('approved ARu images load from home through the product overview', async ({
 test('human-centered story leads from home sections to the correct detailed page',async({page,isMobile})=>{
   await page.goto('/');
   await expect(page.getByRole('heading',{level:1})).toContainText('The future is');
-  await expect(page.locator('.hero-content')).toContainText('Nigerian technology company');
+  await expect(page.locator('.hero-content')).toContainText('technology-led company rooted in Nigeria');
   await page.getByRole('link',{name:'Explore our work',exact:false}).click();
   await expect(page).toHaveURL(/\/#work$/);
   await expect(page.locator('#work')).toBeInViewport();
@@ -120,7 +120,7 @@ test('editorial review contains three substantive clickable draft articles only 
   test.skip(process.env.EDITORIAL_PREVIEW!=='1');
   await page.goto('/perspectives');
   await expect(page.getByText(/awaiting approval and are not published articles/)).toBeVisible();
-  const titles=['Creating More Than We Consume','The Africa We Believe In','Why We Are Building ARu'];
+  const titles=['The Craft of Building Useful Products','Rooted in Africa, Open to the World','Why We Are Building ARu'];
   for(const title of titles){
     await page.getByRole('link',{name:new RegExp(title)}).click();
     await expect(page.getByRole('heading',{name:title,level:1})).toBeVisible();

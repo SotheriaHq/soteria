@@ -7,7 +7,7 @@ export const metadata=pageMetadata('The future is ours to create',company.descri
 
 const approach=[
   ['Listen and learn','Start with the people living with a problem. Understand what they are trying to do, where they get stuck and what they already rely on.'],
-  ['Find the problem worth solving','Look beyond the first symptom. Choose problems where a better product can make a meaningful difference, rather than adding technology for its own sake.'],
+  ['Find the problem worth solving','Look beyond the first symptom. Study the tools already available, adapt or improve what works, and build something new when there is a meaningful need.'],
   ['Build, test and refine','Turn an idea into something people can try. Use feedback to challenge assumptions and improve usefulness, accessibility and reliability.'],
   ['Scale what works','Grow when the product earns its place. Keep learning, maintain what we build and make decisions with the long term in mind.'],
 ];
@@ -16,21 +16,21 @@ export default function Home(){return <>
   <section className="hero" id="hero"><div className="container hero-inner">
     <div className="hero-content"><Eyebrow>SOTERIA GENESIS / EXIST TO EXCEL</Eyebrow>
       <h1>The future is<br/>ours to <em>create.</em></h1>
-      <p>We are a Nigerian technology company building our own products around real human needs. We believe Africa should have a greater hand in the ideas, tools and opportunities shaping its future.</p>
+      <p>We are a technology-led company rooted in Nigeria, building around real human needs. We learn from ideas across the world, adapt what works and create new possibilities where they are needed.</p>
       <Link href="/#work" className="button button-light">Explore our work <span aria-hidden="true">↓</span></Link>
     </div><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/></div><HeroArt/>
   </div></section>
   <section className="belief" id="about" tabIndex={-1}><div className="container section belief-inner">
     <Eyebrow>01 / OUR BELIEF</Eyebrow><h2>Progress begins with <span>what we choose</span> to build.</h2>
-    <div className="belief-copy"><p className="lead">A good idea should not depend on where someone lives or who already knows their name. The ability to create, own and benefit from technology should be within reach of more people.</p>
-      <p className="supporting-copy">Soteria Genesis exists to build independent products that address everyday obstacles and open new possibilities. Our perspective starts in Africa, but our curiosity and ambitions extend beyond borders.</p>
+    <div className="belief-copy"><p className="lead">Good ideas can come from anywhere. We believe technology is at its best when it makes everyday experiences easier and opens opportunities for more people.</p>
+      <p className="supporting-copy">Our roots in Africa shape our perspective, and our outlook is global. We bring curiosity and care to the way we learn, collaborate and develop useful products.</p>
       <Link className="text-link" href="/about">Our mission and principles <span aria-hidden="true">→</span></Link>
     </div><FlowArt/>
   </div></section>
   <section className="work-band" id="work" tabIndex={-1}><div className="container section">
     <div className="section-top"><div><Eyebrow>02 / OUR WORK</Eyebrow><h2>Ideas made useful.</h2></div><Link href="/work" className="text-link">Explore our portfolio <span aria-hidden="true">→</span></Link></div>
     <ProductRow/>
-    <div className="portfolio-note"><span className="note-rule" aria-hidden="true"/><div><h3>Independent products. A shared purpose.</h3><p>ARu is our first product, not the limit of our vision. Each future product will have its own identity and serve its own audience; Soteria is the company behind that work.</p></div></div>
+    <div className="portfolio-note"><span className="note-rule" aria-hidden="true"/><div><h3>Distinct products. A shared purpose.</h3><p>ARu is our first product, not the limit of our vision. Each future product will have its own identity and serve its own audience; Soteria is the company behind that work.</p></div></div>
   </div></section>
   <section className="container section approach" id="approach"><div className="approach-intro">
     <Eyebrow>03 / OUR APPROACH</Eyebrow><h2>Build with<br/><em>purpose.</em></h2>
@@ -43,7 +43,7 @@ export default function Home(){return <>
   </div></section>
   <section className="container section perspectives-section" id="perspectives" tabIndex={-1}>
     <div className="section-top"><div><Eyebrow>05 / PERSPECTIVES</Eyebrow><h2>Ideas worth<br/>thinking about.</h2></div><Link href="/perspectives" className="text-link">Explore perspectives <span aria-hidden="true">→</span></Link></div>
-    <p className="perspectives-lead">What does it mean to build and own technology? What can we learn from everyday problems? Our perspectives explore the questions behind our work.</p>
+    <p className="perspectives-lead">How can technology make everyday experiences better? What can we learn from the people who use it? Our perspectives explore the questions behind our work.</p>
     <ArticleCards articles={[...publishedArticles,...reviewArticles].slice(0,3)}/>
   </section><Closing/>
 </>;}
