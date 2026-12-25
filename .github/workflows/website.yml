@@ -34,6 +34,12 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: ARu responsive visual evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: aru-responsive-visuals
+          path: test-results/**/aru-*.png
+          if-no-files-found: error
       - name: Verify approved perspectives in editorial-review build
         env:
           EDITORIAL_PREVIEW: "1"

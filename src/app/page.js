@@ -27,10 +27,10 @@ export default function Home(){return <>
       <Link className="text-link" href="/about">Our mission and principles <span aria-hidden="true">→</span></Link>
     </div><FlowArt/>
   </div></section>
-  <section className="work-band" id="work" tabIndex={-1}><div className="container section">
+  <section className="work-band aru-work-band" id="work" tabIndex={-1}><div className="container section">
     <div className="section-top"><div><Eyebrow>02 / OUR WORK</Eyebrow><h2>Ideas made useful.</h2></div><Link href="/work" className="text-link">Explore our portfolio <span aria-hidden="true">→</span></Link></div>
     <ProductRow/>
-    <div className="portfolio-note"><span className="note-rule" aria-hidden="true"/><div><h3>Distinct products. A shared purpose.</h3><p>ARu is our first product, not the limit of our vision. Each future product will have its own identity and serve its own audience; Soteria is the company behind that work.</p></div></div>
+    <div className="portfolio-note"><span className="note-rule" aria-hidden="true"/><div><h3>Distinct products. A shared purpose.</h3><p>Soteria Genesis builds practical technology around real problems. ARu is our first product, not the limit of our vision: a social fashion-commerce experience connecting creative brands with the people who want to wear their designs. Each future product will have its own identity and audience.</p></div></div>
   </div></section>
   <section className="container section approach" id="approach"><div className="approach-intro">
     <Eyebrow>03 / OUR APPROACH</Eyebrow><h2>Build with<br/><em>purpose.</em></h2>
