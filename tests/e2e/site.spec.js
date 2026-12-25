@@ -54,35 +54,72 @@ test('Soteria branding is available for browsers and social sharing',async({page
 
 test('hosting migration preserves corporate metadata and no-index release gate',async({page,request})=>{await page.goto('/about');await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href','https://soteria-three.vercel.app/about');await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/noindex/);const robots=await request.get('/robots.txt');expect(robots.ok()).toBeTruthy();expect(await robots.text()).toContain('Disallow: /');});
 
-test('approved ARu images load from home through the product overview', async ({page}) => {
-  await page.goto('/');
-  const runway = page.getByRole('img', {name: /Filani design on a runway/});
-  const catalog = page.getByRole('img', {name: /public catalog on the ARu website/});
-  const listing = page.getByRole('img', {name: /seller listing card for floral/});
+test('approved ARu editorial and authentic preview use their intended surfaces', async ({page,request}) => {
   const expectLoaded = async (locator, width) => {
     await locator.scrollIntoViewIfNeeded();
     await expect(locator).toBeVisible();
     await expect.poll(() => locator.evaluate(image => image.complete && image.naturalWidth)).toBe(width);
   };
-  await expectLoaded(runway, 407);
-  await expectLoaded(catalog, 596);
-  await expectLoaded(listing, 349);
-  const crop = await listing.evaluate(img => {
-    const image = img.getBoundingClientRect();
-    const frame = img.parentElement.getBoundingClientRect();
-    return {width: frame.width / image.width, height: frame.height / image.height};
-  });
-  expect(crop.width).toBeCloseTo(306 / 349, 2);
-  expect(crop.height).toBeCloseTo(573 / 597, 2);
+  for (const route of ['/','/work']) {
+    await page.goto(route);
+    const row=page.locator('.aru-product-row');
+    const logo=row.getByRole('img',{name:'ARu',exact:true});
+    await expectLoaded(logo,720);
+    const editorial=row.getByRole('img',{name:/Illustration of a Nigerian fashion designer/});
+    await editorial.scrollIntoViewIfNeeded();
+    await expect(editorial).toBeVisible();
+    await expect.poll(()=>editorial.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+    expect(await editorial.evaluate(img=>img.currentSrc)).toMatch(/lagos-atelier-(640|1024|1400)\.webp$/);
+    expect(await editorial.evaluate(img=>getComputedStyle(img).objectFit)).toBe('contain');
+    await expect(page.getByText('Illustrative fashion editorial',{exact:true})).toBeVisible();
+    expect(await row.locator('picture source').getAttribute('srcset')).toContain('640w');
+    expect(await row.locator('picture source').getAttribute('srcset')).toContain('1400w');
+    await expect(page.getByRole('img',{name:/Filani design/})).toHaveCount(0);
+    await expect(page.locator('.aru-journey')).toContainText('Discover');
+    await expect(page.locator('.aru-journey')).toContainText('Connect');
+    await expect(page.locator('.aru-journey')).toContainText('Shop');
+    await expect(row).toContainText('Preparing for public launch');
+    await expect(row).toContainText('prelaunch preview');
+    expect(await row.locator('.product-copy').evaluate(el=>{
+      const style=getComputedStyle(el);return [style.backgroundColor,style.backgroundImage,style.boxShadow,style.borderTopWidth];
+    })).toEqual(['rgba(0, 0, 0, 0)','none','none','0px']);
+    expect(await row.getByRole('link',{name:/Visit ARu/}).evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(16, 69, 55)');
+    expect(await row.locator('.aru-editorial').evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(16, 69, 55)');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  }
   await page.getByRole('link', {name: /Product overview/}).click();
   await expect(page).toHaveURL(/\/work\/aru$/);
-  await expectLoaded(runway, 407);
-  await expectLoaded(catalog, 596);
-  await expectLoaded(listing, 349);
-  await expect(page.getByText('Floral · Seller listing on ARu', {exact: true})).toBeVisible();
-  await expect(page.getByText('Ebi’s Line · Public catalog on ARu', {exact: true})).toBeVisible();
-  await expect(page.getByText('Preparing for public launch', {exact: true})).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expectLoaded(page.getByRole('img',{name:/Filani design/}),407);
+  await expect(page.getByText('Authentic product preview capture',{exact:true})).toBeVisible();
+  await expect(page.getByRole('img',{name:/Illustration of a Nigerian fashion designer/})).toHaveCount(0);
+  await expect(page.getByText('Preparing for public launch',{exact:true})).toBeVisible();
+  for(const old of ['/images/aru/floral-seller-card.png','/images/aru/ebis-line-catalog.jpg'])expect((await request.get(old)).status()).toBe(404);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
+
+test('ARu borderless section and artwork remain responsive at narrow and desktop sizes',async({page,isMobile},testInfo)=>{
+  if(isMobile) return; // one explicit size matrix, not duplicated across projects
+  for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/#work');
+    const section=page.locator('#work');
+    const row=section.locator('.aru-product-row');
+    const copy=row.locator('.product-copy'),art=row.locator('.aru-editorial'),image=art.locator('img');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(()=>image.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+    const c=await copy.boundingBox(),a=await art.boundingBox();
+    if(width<768)expect(a.y).toBeGreaterThan(c.y+c.height-1);
+    else expect(a.x).toBeGreaterThan(c.x+c.width-1);
+    const frame=await art.locator('.aru-editorial-media').boundingBox();
+    expect(frame.width/frame.height).toBeCloseTo(1.25,2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    await section.screenshot({path:testInfo.outputPath('aru-home-'+width+'.png')});
+    await page.goto('/work/aru');
+    const proof=page.locator('.aru-runway-proof img');await proof.scrollIntoViewIfNeeded();
+    await expect.poll(()=>proof.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    await page.locator('.aru-overview').screenshot({path:testInfo.outputPath('aru-overview-'+width+'.png')});
+  }
 });
 
 test('human-centered story leads from home sections to the correct detailed page',async({page,isMobile})=>{
