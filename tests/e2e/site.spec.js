@@ -99,10 +99,15 @@ test('approved ARu editorial and authentic preview use their intended surfaces',
 
 test('ARu borderless section and artwork remain responsive at narrow and desktop sizes',async({page,isMobile},testInfo)=>{
   if(isMobile) return; // one explicit size matrix, not duplicated across projects
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const header=page.locator('.site-header .header-inner');
   for(const width of [320,390,768,1440]){
     await page.setViewportSize({width,height:900});
     await page.goto('/#work');
     const section=page.locator('#work');
+    await page.evaluate(()=>document.fonts.ready);
+    await expect.poll(async()=>{const h=await header.boundingBox(),heading=await section.locator('h2').first().boundingBox();return heading.y>=h.y+h.height;}).toBe(true);
+    await page.screenshot({path:testInfo.outputPath('aru-home-entry-'+width+'.png')});
     const row=section.locator('.aru-product-row');
     const copy=row.locator('.product-copy'),art=row.locator('.aru-editorial'),image=art.locator('img');
     await image.scrollIntoViewIfNeeded();
@@ -115,6 +120,9 @@ test('ARu borderless section and artwork remain responsive at narrow and desktop
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
     await section.screenshot({path:testInfo.outputPath('aru-home-'+width+'.png')});
     await page.goto('/work/aru');
+    await page.evaluate(()=>document.fonts.ready);
+    await expect.poll(async()=>{const h=await header.boundingBox(),label=await page.locator('.aru-overview-copy .eyebrow').boundingBox();return label.y>=h.y+h.height;}).toBe(true);
+    await page.screenshot({path:testInfo.outputPath('aru-overview-entry-'+width+'.png')});
     const proof=page.locator('.aru-runway-proof img');await proof.scrollIntoViewIfNeeded();
     await expect.poll(()=>proof.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
